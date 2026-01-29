@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Act 2 VUE</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <link rel="stylesheet" href="css/estilo.css">
+</head>
+
+<body>
+
+<section class="container-fluid" id="app">
+    <section class="row min-vh-100">           
+
+        <aside class="col-md-2 border-end p-4 text-black text-center">
+            <header>
+                <h2>{{ titulo }}</h2>
+                <h4>{{ subtitulo }}</h4>
+                <h6>{{ nombre }}</h6>
+            </header>
+            <hr>
+
+            <article>
+                <h1>Datos del Inventario</h1>
+                <h4>Total productos: {{ totalProductos }}</h4>
+                <h4>Subtotal: ${{ subtotal }}</h4>
+                <h4>IVA: ${{ iva }}</h4>
+                <h4>Total: ${{ total }}</h4>
+            </article>
+        </aside>
+
+        <section class="col-md-10 p-4">
+
+        <!-- Formulario -->
+        <article class="col-md-12 mb-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                <h3 class="card-title">Captura de Datos</h3>
+
+                <form @submit.prevent="agregarProducto">
+                    <input type="text" placeholder="Nombre" v-model="nuevoNombre"><br>
+                    <input type="number" placeholder="Cantidad" v-model="nuevaCantidad"><br>
+                    <input type="number" placeholder="Precio" v-model="nuevoPrecio"><br>
+                    <input type="submit" value="Agregar" class="btn btn-primary mt-2">
+                </form>
+
+                </div>
+            </div>
+        </article>
+
+        <!-- Tabla -->
+        <article class="col-md-12 mb-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h3 class="card-title">Lista de Productos</h3>
+
+                    <table class="table">
+                        <thead>
+                            <tr>
+                            <th>Nombre</th>
+                            <th>Cantidad</th>
+                            <th>Precio</th>
+                            <th>Total</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <tr v-for="producto in productos" :key="producto.nombre">
+                            <td>{{ producto.nombre }}</td>
+                            <td>{{ producto.cantidad }}</td>
+                            <td>${{ producto.precio }}</td>
+                            <td>${{ producto.precio * producto.cantidad }}</td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+
+                </div>
+            </div>
+        </article>
+
+        </section>
+    </section>
+</section>
+
+<footer id="divfooter" class="text-black pt-2 pb-2 mt-auto text-center">
+<p>{{ nombre }}</p>
+<p>{{ mensaje }}</p>
+</footer>
+
+<script src="js/script.js"></script>
+</body>
+</html>
